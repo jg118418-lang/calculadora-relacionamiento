@@ -44,16 +44,36 @@ st.markdown("""
         border-left: 5px solid #34A853;
         margin-bottom: 1rem;
     }
+    .info-box {
+        background-color: #F1F8FF;
+        padding: 1.5rem;
+        border-radius: 8px;
+        border-left: 5px solid #1E88E5;
+        margin-bottom: 1.5rem;
+    }
     </style>
 """, unsafe_allow_html=True)
 
 # --- LOGO Y TÍTULO ---
 st.image("connect_logo.png", width=300)
 st.title("🤝 Calculadora de Modelo de Relacionamiento Universidad - Empresa")
+
 st.markdown("""
-Esta herramienta te ayuda a identificar el **modelo de relacionamiento más adecuado**
-según tus respuestas.  
-Selecciona la opción que más se acerque a tu situación en cada pregunta.
+Esta herramienta tiene como propósito **ayudarle a identificar el modelo de relacionamiento más adecuado entre su empresa y la universidad**, 
+según las características de su necesidad o proyecto.  
+
+A continuación, se le presentarán una serie de **preguntas guía** relacionadas con:  
+- La **naturaleza del reto o necesidad** que desea abordar mediante la colaboración.  
+- El **nivel de complejidad técnica y estratégica** del proyecto.  
+- La **disponibilidad de recursos y capacidades** por parte de su organización.  
+- El **grado de experiencia y continuidad** que espera mantener en el tiempo.  
+
+Con base en sus respuestas, el sistema calculará automáticamente **el modelo de relacionamiento con mayor afinidad**, brindándole una orientación inicial 
+sobre el tipo de colaboración que podría resultar más efectiva.  
+
+👉 **Responda con la mayor sinceridad posible**, seleccionando las opciones que mejor representen su situación actual.  
+No existen respuestas correctas o incorrectas: el objetivo es **reflejar de manera precisa las condiciones de su empresa** 
+para obtener una recomendación útil y ajustada a la realidad.
 """)
 
 # --- MAPEOS NUMÉRICOS ---
@@ -170,13 +190,13 @@ if submitted:
 
     # --- DESCRIPCIONES DE LOS MODELOS ---
     descripciones = {
-        "Retos de innovación y Hackatones": "Espacios colaborativos donde equipos interdisciplinarios desarrollan soluciones creativas y prototipos funcionales frente a retos empresariales o sociales. Fomentan la co-creación, la experimentación rápida y la conexión entre academia, empresa y comunidad.",
-        "Semillero de investigación": "Grupos de formación integrados por estudiantes y docentes enfocados en desarrollar capacidades investigativas y proyectos académicos que trascienden el aula, fortaleciendo la cultura de innovación.",
-        "Pasantías": "Experiencias formativas en entornos laborales reales donde los estudiantes aplican sus conocimientos y fortalecen habilidades técnicas y profesionales mientras aportan a los objetivos de la organización.",
-        "Estancias doctorales y posdoctorales": "Etapas avanzadas de formación investigativa en las que el investigador desarrolla un proyecto autónomo vinculado a una organización que brinda condiciones óptimas para su ejecución y transferencia de resultados.",
-        "Contratos de Innovación y Desarrollo (I+D)": "Acuerdos formales entre universidades, empresas y el Estado para desarrollar proyectos de investigación aplicada o innovación tecnológica, compartiendo riesgos, recursos y beneficios.",
-        "Células de Innovación": "Equipos interdisciplinarios conformados por estudiantes, docentes y representantes empresariales que co-crean soluciones a retos reales en periodos cortos, usando metodologías ágiles y prototipado.",
-        "Uso de Infraestructura y Capacidades físicas": "Acceso temporal o colaborativo de empresas a laboratorios, equipos y recursos universitarios para validación, experimentación o formación, fomentando la transferencia tecnológica."
+        "Retos de innovación y Hackatones": "Espacios colaborativos donde equipos interdisciplinarios desarrollan soluciones creativas y prototipos funcionales frente a retos empresariales o sociales.",
+        "Semillero de investigación": "Grupos de formación e investigación conformados por estudiantes y docentes que desarrollan capacidades investigativas y fomentan la cultura de innovación.",
+        "Pasantías": "Experiencias formativas donde estudiantes aplican sus conocimientos y fortalecen habilidades técnicas y profesionales mientras aportan a los objetivos de la organización.",
+        "Estancias doctorales y posdoctorales": "Proyectos avanzados de investigación desarrollados por doctores o posdoctores vinculados con empresas para generar transferencia de conocimiento.",
+        "Contratos de Innovación y Desarrollo (I+D)": "Acuerdos formales entre universidades y empresas para desarrollar proyectos de innovación tecnológica, compartiendo riesgos y beneficios.",
+        "Células de Innovación": "Equipos interdisciplinarios que co-crean soluciones a retos reales mediante metodologías ágiles y prototipado.",
+        "Uso de Infraestructura y Capacidades físicas": "Acceso colaborativo de empresas a laboratorios y recursos universitarios para validación o experimentación."
     }
 
     # --- RESULTADO ---
@@ -185,6 +205,29 @@ if submitted:
             <b>✅ Modelo recomendado:</b> {mejor_modelo}<br>
             <i>{descripciones[mejor_modelo]}</i>
         </div>
+    """, unsafe_allow_html=True)
+
+    # --- INTERPRETACIÓN DE RESULTADOS ---
+    st.markdown("""
+    <div class="info-box">
+    <h3>📊 Interpretación de los resultados</h3>
+    <p>
+    A continuación podrá visualizar <b>gráficos comparativos tipo radar</b> que muestran 
+    qué tan alineadas están las características de su empresa con cada modelo de relacionamiento 
+    disponible entre universidad y empresa.
+    </p>
+
+    <ul>
+    <li><b>Ejes del radar:</b> criterios evaluados (complejidad técnica, nivel estratégico, recursos, etc.).</li>
+    <li><b>Color azul:</b> perfil actual de su empresa.</li>
+    <li><b>Color naranja:</b> perfil típico del modelo.</li>
+    <li><b>Porcentaje de afinidad:</b> indica el nivel de coincidencia global (100 % = coincidencia total).</li>
+    </ul>
+
+    <p>
+    Entre mayor sea el porcentaje, más alineado está su perfil con el modelo de relacionamiento sugerido.
+    </p>
+    </div>
     """, unsafe_allow_html=True)
 
     # --- RADAR CHART ---
