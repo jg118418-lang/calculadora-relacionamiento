@@ -58,40 +58,73 @@ Selecciona la opción que más se acerque a tu situación en cada pregunta.
 
 # --- MAPEOS NUMÉRICOS ---
 mapa_valores = {
-    "Baja": 1, "Media": 2, "Alta": 3,
     "Bajo": 1, "Medio": 2, "Alto": 3,
-    "Poco": 1, "Ni poco ni mucho": 2, "Mucho": 3
+    "Puntual (menos de 6 meses)": 1,
+    "Mediano plazo (6 - 24 meses)": 3,
+    "Permanente (más de 24 meses)": 5,
+    "Inmediato": 1, "Desarrollo": 3, "Largo plazo": 5,
+    "No": 1, "Parcialmente": 3, "Si": 5,
+    "Depende parcialmente": 3, "Depende totalmente": 5,
+    "Puede": 2
 }
 
 # --- MODELOS DE RELACIONAMIENTO ---
 modelos = {
     "Retos de innovación y Hackatones": {
-        "Alineación técnico-académica": "Alta", "Tiempo de formalización": "Ni poco ni mucho", "Recursos requeridos": "Medio",
-        "Probabilidad de riesgo reputacional": "Baja", "Impacto del riesgo": "Bajo", "Compatibilidad normativa": "Alta", "Protección de propiedad intelectual": "Media"
+        "Complejidad técnica": 2, "Estrategia": "Medio", "Experticia": 2,
+        "Continuidad": "Puntual (menos de 6 meses)", "Horizonte de resultados": 1, "Desarrollo prolongado": "No",
+        "Propiedad intelectual": 1, "Confidencialidad": "No",
+        "Recursos": 2, "Aporte de recursos": "Puede",
+        "Probabilidad de fracaso": 3, "Impacto del fallo": "Bajo",
+        "Trayectoria": 1, "Aprendizajes previos": "No"
     },
     "Semillero de investigación": {
-        "Alineación técnico-académica": "Alta", "Tiempo de formalización": "Poco", "Recursos requeridos": "Medio",
-        "Probabilidad de riesgo reputacional": "Baja", "Impacto del riesgo": "Bajo", "Compatibilidad normativa": "Alta", "Protección de propiedad intelectual": "Media"
+        "Complejidad técnica": 3, "Estrategia": "Medio", "Experticia": 3,
+        "Continuidad": "Mediano plazo (6 - 24 meses)", "Horizonte de resultados": 3, "Desarrollo prolongado": "Si",
+        "Propiedad intelectual": 3, "Confidencialidad": "Parcialmente",
+        "Recursos": 3, "Aporte de recursos": "Depende parcialmente",
+        "Probabilidad de fracaso": 3, "Impacto del fallo": "Medio",
+        "Trayectoria": 3, "Aprendizajes previos": "Parcialmente"
     },
     "Pasantías": {
-        "Alineación técnico-académica": "Alta", "Tiempo de formalización": "Poco", "Recursos requeridos": "Bajo",
-        "Probabilidad de riesgo reputacional": "Baja", "Impacto del riesgo": "Bajo", "Compatibilidad normativa": "Media", "Protección de propiedad intelectual": "Media"
+        "Complejidad técnica": 2, "Estrategia": "Medio", "Experticia": 2,
+        "Continuidad": "Puntual (menos de 6 meses)", "Horizonte de resultados": 1, "Desarrollo prolongado": "Parcialmente",
+        "Propiedad intelectual": 2, "Confidencialidad": "Parcialmente",
+        "Recursos": 2, "Aporte de recursos": "Puede",
+        "Probabilidad de fracaso": 2, "Impacto del fallo": "Bajo",
+        "Trayectoria": 3, "Aprendizajes previos": "Parcialmente"
     },
     "Estancias doctorales y posdoctorales": {
-        "Alineación técnico-académica": "Alta", "Tiempo de formalización": "Ni poco ni mucho", "Recursos requeridos": "Medio",
-        "Probabilidad de riesgo reputacional": "Media", "Impacto del riesgo": "Bajo", "Compatibilidad normativa": "Media", "Protección de propiedad intelectual": "Alta"
+        "Complejidad técnica": 5, "Estrategia": "Alto", "Experticia": 5,
+        "Continuidad": "Permanente (más de 24 meses)", "Horizonte de resultados": 5, "Desarrollo prolongado": "Si",
+        "Propiedad intelectual": 5, "Confidencialidad": "Si",
+        "Recursos": 5, "Aporte de recursos": "Depende totalmente",
+        "Probabilidad de fracaso": 3, "Impacto del fallo": "Medio",
+        "Trayectoria": 4, "Aprendizajes previos": "Si"
     },
     "Contratos de Innovación y Desarrollo (I+D)": {
-        "Alineación técnico-académica": "Alta", "Tiempo de formalización": "Mucho", "Recursos requeridos": "Alto",
-        "Probabilidad de riesgo reputacional": "Alta", "Impacto del riesgo": "Alto", "Compatibilidad normativa": "Alta", "Protección de propiedad intelectual": "Alta"
+        "Complejidad técnica": 5, "Estrategia": "Alto", "Experticia": 5,
+        "Continuidad": "Permanente (más de 24 meses)", "Horizonte de resultados": 5, "Desarrollo prolongado": "Si",
+        "Propiedad intelectual": 5, "Confidencialidad": "Si",
+        "Recursos": 5, "Aporte de recursos": "Depende parcialmente",
+        "Probabilidad de fracaso": 4, "Impacto del fallo": "Alto",
+        "Trayectoria": 5, "Aprendizajes previos": "Si"
     },
     "Células de Innovación": {
-        "Alineación técnico-académica": "Media", "Tiempo de formalización": "Ni poco ni mucho", "Recursos requeridos": "Medio",
-        "Probabilidad de riesgo reputacional": "Media", "Impacto del riesgo": "Medio", "Compatibilidad normativa": "Media", "Protección de propiedad intelectual": "Media"
+        "Complejidad técnica": 3, "Estrategia": "Medio", "Experticia": 3,
+        "Continuidad": "Mediano plazo (6 - 24 meses)", "Horizonte de resultados": 3, "Desarrollo prolongado": "Parcialmente",
+        "Propiedad intelectual": 3, "Confidencialidad": "Parcialmente",
+        "Recursos": 3, "Aporte de recursos": "Depende parcialmente",
+        "Probabilidad de fracaso": 3, "Impacto del fallo": "Medio",
+        "Trayectoria": 3, "Aprendizajes previos": "Si"
     },
     "Uso de Infraestructura y Capacidades físicas": {
-        "Alineación técnico-académica": "Media", "Tiempo de formalización": "Poco", "Recursos requeridos": "Medio",
-        "Probabilidad de riesgo reputacional": "Baja", "Impacto del riesgo": "Bajo", "Compatibilidad normativa": "Media", "Protección de propiedad intelectual": "Media"
+        "Complejidad técnica": 2, "Estrategia": "Bajo", "Experticia": 2,
+        "Continuidad": "Puntual (menos de 6 meses)", "Horizonte de resultados": 1, "Desarrollo prolongado": "No",
+        "Propiedad intelectual": 2, "Confidencialidad": "No",
+        "Recursos": 4, "Aporte de recursos": "Depende totalmente",
+        "Probabilidad de fracaso": 2, "Impacto del fallo": "Bajo",
+        "Trayectoria": 2, "Aprendizajes previos": "No"
     }
 }
 
@@ -99,35 +132,34 @@ modelos = {
 with st.form("formulario_modelo"):
     st.subheader("📝 Responde las siguientes preguntas:")
 
-    alineacion = st.selectbox("1. Nivel de alineación técnico-académica:", ["Baja", "Media", "Alta"])
-    temporalidad = st.selectbox("2. Tiempo de formalización:", ["Poco", "Ni poco ni mucho", "Mucho"])
-    recursos = st.selectbox("3. Nivel de recursos requeridos:", ["Bajo", "Medio", "Alto"])
-    riesgo_prob = st.selectbox("4. Probabilidad de riesgo reputacional:", ["Baja", "Media", "Alta"])
-    riesgo_impacto = st.selectbox("5. Impacto del riesgo:", ["Bajo", "Medio", "Alto"])
-    normativa = st.selectbox("6. Compatibilidad normativa:", ["Baja", "Media", "Alta"])
-    propiedad = st.selectbox("7. Necesidad de protección de propiedad intelectual:", ["Baja", "Media", "Alta"])
+    respuestas = {}
+    respuestas["Complejidad técnica"] = st.slider("1️⃣ ¿Qué nivel de complejidad técnica tiene la necesidad? (1=Bajo, 5=Alto)", 1, 5, 3)
+    respuestas["Estrategia"] = st.selectbox("2️⃣ ¿Qué tan estratégico es este reto para tu empresa?", ["Bajo", "Medio", "Alto"])
+    respuestas["Experticia"] = st.slider("3️⃣ ¿Qué nivel de experticia considera necesario? (1=Generalista, 5=Experto académico o científico)", 1, 5, 3)
+    respuestas["Continuidad"] = st.selectbox("4️⃣ ¿Qué nivel de continuidad necesita el proyecto?", 
+        ["Puntual (menos de 6 meses)", "Mediano plazo (6 - 24 meses)", "Permanente (más de 24 meses)"])
+    respuestas["Horizonte de resultados"] = st.slider("5️⃣ ¿En qué horizonte de tiempo espera obtener resultados? (1=Inmediato, 5=Largo plazo)", 1, 5, 3)
+    respuestas["Desarrollo prolongado"] = st.selectbox("6️⃣ ¿El reto permite un desarrollo prolongado con investigación y validación?", ["No", "Parcialmente", "Si"])
+    respuestas["Propiedad intelectual"] = st.slider("7️⃣ ¿Qué tan importante es salvaguardar los desarrollos derivados? (1=Poco importante, 5=Muy importante)", 1, 5, 3)
+    respuestas["Confidencialidad"] = st.selectbox("8️⃣ ¿Requiere acuerdos de confidencialidad o propiedad intelectual?", ["No", "Parcialmente", "Si"])
+    respuestas["Recursos"] = st.slider("9️⃣ ¿Qué nivel de insumos considera indispensables? (1=Bajo, 5=Alto)", 1, 5, 3)
+    respuestas["Aporte de recursos"] = st.selectbox("🔟 ¿La empresa puede aportar los recursos necesarios?", ["Puede", "Depende parcialmente", "Depende totalmente"])
+    respuestas["Probabilidad de fracaso"] = st.slider("1️⃣1️⃣ ¿Qué probabilidad existe de no alcanzar los resultados? (1=Muy baja, 5=Muy alta)", 1, 5, 3)
+    respuestas["Impacto del fallo"] = st.selectbox("1️⃣2️⃣ En caso de fallar, ¿qué impacto tendría?", ["Bajo", "Medio", "Alto"])
+    respuestas["Trayectoria"] = st.slider("1️⃣3️⃣ ¿Qué nivel de trayectoria tiene su empresa en proyectos con universidades? (1=Ninguna, 5=Amplia trayectoria)", 1, 5, 3)
+    respuestas["Aprendizajes previos"] = st.selectbox("1️⃣4️⃣ ¿Existen aprendizajes o referencias previas?", ["No", "Parcialmente", "Si"])
 
     submitted = st.form_submit_button("Calcular modelo")
 
 # --- PROCESAMIENTO ---
 if submitted:
-    respuestas = {
-        "Alineación técnico-académica": alineacion,
-        "Tiempo de formalización": temporalidad,
-        "Recursos requeridos": recursos,
-        "Probabilidad de riesgo reputacional": riesgo_prob,
-        "Impacto del riesgo": riesgo_impacto,
-        "Compatibilidad normativa": normativa,
-        "Protección de propiedad intelectual": propiedad
-    }
-
-    respuestas_val = {k: mapa_valores[v] for k, v in respuestas.items()}
-    modelos_val = {m: {k: mapa_valores[v] for k, v in perfil.items()} for m, perfil in modelos.items()}
+    respuestas_val = {k: mapa_valores.get(v, v) for k, v in respuestas.items()}
+    modelos_val = {m: {k: mapa_valores.get(v, v) for k, v in perfil.items()} for m, perfil in modelos.items()}
 
     # --- CÁLCULO DE DISTANCIAS Y AFINIDAD ---
     distancias = {}
     afinidades = {}
-    max_dist = np.sqrt(len(respuestas_val) * (3 - 1) ** 2)
+    max_dist = np.sqrt(len(respuestas_val) * (5 - 1) ** 2)
 
     for modelo, perfil in modelos_val.items():
         diff = np.sqrt(sum((respuestas_val[k] - v) ** 2 for k, v in perfil.items()))
@@ -136,18 +168,18 @@ if submitted:
 
     mejor_modelo = min(distancias, key=distancias.get)
 
-    # --- DESCRIPCIONES DE MODELOS ---
+    # --- DESCRIPCIONES DE LOS MODELOS ---
     descripciones = {
-        "Retos de innovación y Hackatones": "Espacios colaborativos para resolver desafíos empresariales con soluciones innovadoras de alto impacto en corto tiempo.",
-        "Semillero de investigación": "Iniciativas académicas orientadas a fortalecer capacidades investigativas con participación estudiantil y acompañamiento docente.",
-        "Pasantías": "Experiencias formativas en entornos laborales que fortalecen habilidades prácticas y vinculan el talento joven con el sector productivo.",
-        "Estancias doctorales y posdoctorales": "Procesos de colaboración científica avanzada con intercambio de conocimiento especializado y desarrollo de proyectos de investigación.",
-        "Contratos de Innovación y Desarrollo (I+D)": "Alianzas estratégicas para la creación de nuevos productos, servicios o tecnologías bajo acuerdos formales y de propiedad intelectual.",
-        "Células de Innovación": "Equipos multidisciplinarios que generan soluciones experimentales aplicando metodologías ágiles de innovación abierta.",
-        "Uso de Infraestructura y Capacidades físicas": "Aprovechamiento compartido de laboratorios, equipos o instalaciones especializadas para proyectos académicos o empresariales."
+        "Retos de innovación y Hackatones": "Espacios colaborativos donde equipos interdisciplinarios desarrollan soluciones creativas y prototipos funcionales frente a retos empresariales o sociales. Fomentan la co-creación, la experimentación rápida y la conexión entre academia, empresa y comunidad.",
+        "Semillero de investigación": "Grupos de formación integrados por estudiantes y docentes enfocados en desarrollar capacidades investigativas y proyectos académicos que trascienden el aula, fortaleciendo la cultura de innovación.",
+        "Pasantías": "Experiencias formativas en entornos laborales reales donde los estudiantes aplican sus conocimientos y fortalecen habilidades técnicas y profesionales mientras aportan a los objetivos de la organización.",
+        "Estancias doctorales y posdoctorales": "Etapas avanzadas de formación investigativa en las que el investigador desarrolla un proyecto autónomo vinculado a una organización que brinda condiciones óptimas para su ejecución y transferencia de resultados.",
+        "Contratos de Innovación y Desarrollo (I+D)": "Acuerdos formales entre universidades, empresas y el Estado para desarrollar proyectos de investigación aplicada o innovación tecnológica, compartiendo riesgos, recursos y beneficios.",
+        "Células de Innovación": "Equipos interdisciplinarios conformados por estudiantes, docentes y representantes empresariales que co-crean soluciones a retos reales en periodos cortos, usando metodologías ágiles y prototipado.",
+        "Uso de Infraestructura y Capacidades físicas": "Acceso temporal o colaborativo de empresas a laboratorios, equipos y recursos universitarios para validación, experimentación o formación, fomentando la transferencia tecnológica."
     }
 
-    # --- RESULTADO CON DESCRIPCIÓN DENTRO DEL RECUADRO ---
+    # --- RESULTADO ---
     st.markdown(f"""
         <div class="success-box">
             <b>✅ Modelo recomendado:</b> {mejor_modelo}<br>
@@ -155,7 +187,7 @@ if submitted:
         </div>
     """, unsafe_allow_html=True)
 
-    # --- GRAFICAR UN RADAR POR MODELO ---
+    # --- RADAR CHART ---
     categorias = list(respuestas_val.keys())
     cols = st.columns(2)
     i = 0
@@ -183,24 +215,16 @@ if submitted:
 
         fig.update_layout(
             polar=dict(
-                radialaxis=dict(
-                    visible=True, range=[0, 3],
-                    tickvals=[1, 2, 3],
-                    ticktext=["Bajo", "Medio", "Alto"],
+                radialaxis=dict(visible=True, range=[0, 5],
+                    tickvals=[1, 2, 3, 4, 5],
+                    ticktext=["1", "2", "3", "4", "5"],
                     gridcolor="lightgray"
                 ),
-                angularaxis=dict(
-                    tickfont=dict(size=12, color='black'),
-                    rotation=90
-                ),
+                angularaxis=dict(tickfont=dict(size=12, color='black')),
                 bgcolor="white"
             ),
             showlegend=False,
-            title=dict(
-                text=f"<b>{modelo}</b>",
-                x=0.5, xanchor='center',
-                font=dict(size=15, color='#333333')
-            ),
+            title=dict(text=f"<b>{modelo}</b>", x=0.5, font=dict(size=15, color='#333333')),
             margin=dict(l=40, r=40, t=80, b=50),
             height=400
         )
@@ -213,4 +237,4 @@ if submitted:
         i += 1
 
     st.markdown("---")
-    st.info("🔎 Cada radar muestra tu perfil comparado con el modelo respectivo. El porcentaje indica la afinidad global con cada tipo de relacionamiento.")
+    st.info("🔎 Cada radar muestra tu perfil (azul) comparado con el modelo respectivo (naranja). El porcentaje indica la afinidad global con cada tipo de relacionamiento.")
